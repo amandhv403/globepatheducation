@@ -1,3 +1,4 @@
+import { bnPaths, languageAlternates, resolveSiteUrl } from "@/lib/site-url";
 import { cache } from "react";
 import type { Metadata } from "next";
 import { asc, eq } from "drizzle-orm";
@@ -357,9 +358,10 @@ export const getSiteSettings = cache(async (): Promise<SiteSettings> => {
     const saved = (row?.data || {}) as Record<string, unknown>;
     const merged = { ...defaultSettings } as SiteSettings;
     for (const key of Object.keys(defaultSettings) as (keyof SiteSettings)[]) if (typeof saved[key] === "string" && saved[key] !== "") merged[key] = saved[key] as string;
+    merged.siteUrl = resolveSiteUrl(merged.siteUrl);
     return merged;
   } catch {
-    return { ...defaultSettings };
+    return { ...defaultSettings, siteUrl: resolveSiteUrl(defaultSettings.siteUrl) };
   }
 });
 
@@ -403,5 +405,6 @@ export async function pageMetadata(key: string): Promise<Metadata> {
   const fallback = pageDefaults[key];
   const title = row?.seoTitle || fallback?.seoTitle;
   const description = row?.seoDescription || fallback?.seoDescription;
-  return { title, description, alternates: { canonical: `/${key}` }, openGraph: { title, description } };
+  const alternates = bnPaths.includes(key) ? languageAlternates(key) : { canonical: `/${key}` };
+  return { title, description, alternates, openGraph: { title, description, url: `/${key}`, images: ["/og.png"] } };
 }

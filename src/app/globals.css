@@ -817,3 +817,24 @@ h3 { color: var(--navy-950); }
   .hero-actions .button-primary { background: #e9b94f; border-color: #e9b94f; color: #102f46; }
   .hero-actions .button-secondary { color: white; border-color: rgba(255,255,255,.72); background: rgba(255,255,255,.08); }
 }
+
+/* Stock photography is decorative, not real students or staff. */
+.slider::after { content: "Illustrative photo"; position: absolute; top: 10px; right: 10px; z-index: 3; padding: 3px 9px; border-radius: 99px; background: rgba(9,36,56,.72); color: #fff; font-size: 10px; pointer-events: none; }
+.page-hero-bg .slider::after { top: auto; bottom: 10px; }
+.button-whatsapp { background: #0b6b3a; color: #fff; border: 0; }
+.university-search { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 13px; }
+.university-search input { flex: 1 1 220px; min-width: 0; height: 48px; padding: 0 13px; border: 1px solid #d6d8d3; }
+.guide-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 10px; padding: 0; list-style: none; }
+.guide-list a, .guide-item { display: block; height: 100%; padding: 14px 16px; background: #fff; border: 1px solid #d6d8d3; }
+.bn-site { font-family: system-ui, "Noto Sans Bengali", sans-serif; }
+.bn-site h1, .bn-site h2, .bn-site h3 { font-family: "Noto Serif Bengali", Georgia, serif; line-height: 1.35; letter-spacing: 0; }
+.bn-header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding-block: 14px; }
+.bn-nav { display: flex; flex-wrap: wrap; gap: 6px 18px; font-weight: 600; font-size: 14px; }
+.bn-hero { padding: 56px 0; background: #102f46; color: #fff; }
+.bn-hero h1 { color: #fff; font-size: clamp(30px, 6vw, 52px); }
+.bn-hero p { max-width: 720px; font-size: 17px; line-height: 1.8; }
+.bn-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
+.bn-site p, .bn-site li { line-height: 1.85; }
+.bn-footer { padding: 36px 0 110px; background: #0b2234; color: #dfe7ea; }
+.bn-footer a { color: #f0d29a; margin-right: 16px; }
+.bn-footer a { display: inline-block; white-space: nowrap; }

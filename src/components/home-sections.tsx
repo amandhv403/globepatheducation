@@ -50,7 +50,7 @@ export async function JourneySection() {
 
 export async function UniversitySection({ universities }: { universities: University[] }) {
   const s = await getSiteSettings();
-  return <section className="section university-section"><div className="container"><SectionHeading eyebrow={s.uniEyebrow} title={s.uniTitle} body={s.uniIntro} action={<ButtonLink href="/universities" variant="text" arrow>Open university finder</ButtonLink>} /><UniversityExplorer universities={universities} compact /></div></section>;
+  return <section className="section university-section"><div className="container"><SectionHeading eyebrow={s.uniEyebrow} title={s.uniTitle} body={s.uniIntro} action={<ButtonLink href="/universities" variant="text" arrow>Open university finder</ButtonLink>} /><UniversityExplorer universities={universities.slice(0, 3)} total={universities.length} compact /></div></section>;
 }
 
 export async function ScholarshipSection({ categories }: { categories: { title: string; description: string }[] }) {

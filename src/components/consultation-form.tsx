@@ -2,6 +2,7 @@
 
 import { useState, type FormEvent } from "react";
 import { Check, LoaderCircle } from "lucide-react";
+import { whatsappLink } from "@/lib/whatsapp";
 
 export function ConsultationForm({ compact = false }: { compact?: boolean }) {
   const [status, setStatus] = useState<"idle" | "loading" | "success" | "error">("idle");
@@ -50,6 +51,11 @@ export function ConsultationForm({ compact = false }: { compact?: boolean }) {
     }
   }
 
+  function sendOnWhatsApp(form: HTMLFormElement | null) {
+    if (!form || !form.reportValidity()) return;
+    window.location.href = whatsappLink("Globepath consultation enquiry", form);
+  }
+
   if (status === "success") {
     return (
       <div className="consultation-success" role="status">
@@ -79,6 +85,7 @@ export function ConsultationForm({ compact = false }: { compact?: boolean }) {
         {status === "loading" && <LoaderCircle className="spin" size={18} />}
         {status === "loading" ? "Submitting..." : "Book a consultation"}
       </button>
+      <button type="button" className="button button-whatsapp submit-button" onClick={(event) => sendOnWhatsApp(event.currentTarget.form)}>Send on WhatsApp instead</button>
       <p className="form-privacy">Your information is used only to respond to your study-planning enquiry.</p>
     </form>
   );

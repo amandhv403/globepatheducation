@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { Mail, Menu, Phone, X } from "lucide-react";
 import { Brand, ButtonLink } from "./ui";
+import { bnPaths } from "@/lib/site-url";
 
 const nav = [
   ["Destinations", "/study-abroad"],
@@ -35,6 +36,7 @@ export function SiteHeader({ phone, email, tagline }: { phone: string; email: st
         <div className="container utility-inner">
           <p>{tagline}</p>
           <div>
+            <Link href={bnPaths.includes(pathname.slice(1)) ? (pathname === "/" ? "/bn" : `/bn${pathname}`) : "/bn"} hrefLang="bn" lang="bn">বাংলা</Link>
             <a href={`tel:${phone.replace(/\s/g, "")}`}><Phone size={13} /> {phone}</a>
             <a href={`mailto:${email}`}><Mail size={13} /> {email}</a>
           </div>
@@ -60,6 +62,7 @@ export function SiteHeader({ phone, email, tagline }: { phone: string; email: st
           </nav>
           <div className="drawer-footer">
             <ButtonLink href="/profile-assessment" variant="primary">Assess my profile</ButtonLink>
+            <Link href="/bn" hrefLang="bn" lang="bn">বাংলায় দেখুন</Link>
             <a href="tel:+8801828547270"><Phone size={16} /> +880 1828 547270</a>
           </div>
         </div>
