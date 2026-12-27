@@ -1,2 +1,7 @@
 import type { MetadataRoute } from "next";
-export default function robots(): MetadataRoute.Robots { const base=process.env.NEXT_PUBLIC_SITE_URL||"https://globepath.education"; return { rules:{userAgent:"*",allow:"/",disallow:["/api/"]},sitemap:`${base}/sitemap.xml` }; }
+import { getSiteSettings } from "@/lib/cms";
+
+export default async function robots(): Promise<MetadataRoute.Robots> {
+  const { siteUrl } = await getSiteSettings();
+  return { rules: { userAgent: "*", allow: "/", disallow: ["/api/", "/admin"] }, sitemap: `${siteUrl}/sitemap.xml` };
+}

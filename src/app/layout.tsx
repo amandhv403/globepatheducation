@@ -15,9 +15,8 @@ export async function generateMetadata(): Promise<Metadata> {
     title: { default: settings.seoTitle || settings.companyName, template: `%s | ${settings.companyName}` },
     description: settings.seoDescription,
     keywords: ["study abroad Bangladesh", "education consultancy Bangladesh", "student visa guidance", "university application support", "study abroad counselling"],
-    openGraph: { title: settings.seoTitle || settings.companyName, description: settings.seoDescription, type: "website", locale: "en_BD", siteName: settings.companyName, images: [{ url: "/images/campus-students.jpg", width: 1200, height: 630, alt: `${settings.companyName} — international education advisory` }] },
-    twitter: { card: "summary_large_image", title: settings.seoTitle || settings.companyName, description: settings.seoDescription, images: ["/images/campus-students.jpg"] },
-    alternates: { canonical: "/" },
+    openGraph: { title: settings.seoTitle || settings.companyName, description: settings.seoDescription, type: "website", locale: "en_BD", siteName: settings.companyName, images: [{ url: "/og.png", width: 1200, height: 630, alt: `${settings.companyName}: study abroad guidance` }] },
+    twitter: { card: "summary_large_image", title: settings.seoTitle || settings.companyName, description: settings.seoDescription, images: ["/og.png"] },
   };
 }
 

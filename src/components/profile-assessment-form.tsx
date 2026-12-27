@@ -2,6 +2,7 @@
 
 import { useState, type FormEvent } from "react";
 import { ArrowLeft, ArrowRight, Check, LoaderCircle, ShieldCheck } from "lucide-react";
+import { whatsappLink } from "@/lib/whatsapp";
 
 const steps = ["About you", "Academic profile", "Study plans", "Goals & context"];
 
@@ -25,7 +26,12 @@ export function ProfileAssessmentForm() {
     if (!event.currentTarget.checkValidity()) { event.currentTarget.reportValidity(); return; }
     setStatus("loading"); setError("");
     const raw = Object.fromEntries(new FormData(event.currentTarget));
-    const response = await fetch("/api/profile-assessments", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ ...raw, scholarshipInterest: raw.scholarshipInterest === "Yes", previousVisaRefusal: raw.previousVisaRefusal === "Yes", consent: raw.consent === "on" }) });
+    let response: Response;
+    try {
+      response = await fetch("/api/profile-assessments", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ ...raw, scholarshipInterest: raw.scholarshipInterest === "Yes", previousVisaRefusal: raw.previousVisaRefusal === "Yes", consent: raw.consent === "on" }) });
+    } catch {
+      setError("We could not connect. Please send your details on WhatsApp."); setStatus("error"); return;
+    }
     if (response.ok) { setStatus("success"); window.scrollTo({ top: 0, behavior: "smooth" }); }
     else { const body = await response.json().catch(() => ({})); setError(body.error || "We could not submit your profile. Please try again."); setStatus("error"); }
   }
@@ -45,6 +51,7 @@ export function ProfileAssessmentForm() {
       <section className={step === 3 ? "form-step active" : "form-step"} data-step="3" aria-hidden={step !== 3}><div className="step-heading"><p className="eyebrow">The wider picture</p><h2>What should your advisor understand?</h2><p>This helps us prepare for a more relevant first conversation.</p></div><div className="form-grid"><label className="form-span-2">Work experience<textarea name="workExperience" rows={3} placeholder="Role, organisation and duration if applicable" /></label><label className="form-span-2">Career goal<textarea name="careerGoal" rows={3} placeholder="What would you like this qualification to help you achieve?" /></label><label>Previous visa refusal<select name="previousVisaRefusal" defaultValue="No"><option>No</option><option>Yes</option></select></label><label className="form-span-2">Additional information<textarea name="additionalInformation" rows={4} placeholder="Field change, family considerations, funding questions or anything else we should know" /></label></div><label className="consent"><input name="consent" type="checkbox" required /> <span>I agree that Globepath may contact me to discuss this assessment. *</span></label><div className="privacy-note"><ShieldCheck size={18} /><p>Your information will be used to review your enquiry and prepare a relevant conversation. It is not shared as a university application without your knowledge.</p></div></section>
 
       {error && <p className="form-error" role="alert">{error}</p>}
+      {step === steps.length - 1 && <button type="button" className="button button-whatsapp submit-button" onClick={(event) => { const form = event.currentTarget.form; if (form?.reportValidity()) window.location.href = whatsappLink("Globepath profile assessment", form); }}>Send on WhatsApp instead</button>}
       <div className="form-navigation">{step > 0 ? <button type="button" className="button button-secondary" onClick={() => setStep((value) => value - 1)}><ArrowLeft size={17} /> Back</button> : <span />}{step < steps.length - 1 ? <button type="submit" className="button button-primary">Continue <ArrowRight size={17} /></button> : <button type="submit" className="button button-primary" disabled={status === "loading"}>{status === "loading" && <LoaderCircle className="spin" size={18} />} Submit my profile</button>}</div>
     </form>
   );

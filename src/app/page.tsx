@@ -1,3 +1,5 @@
+import type { Metadata } from "next";
+import { languageAlternates } from "@/lib/site-url";
 import { ArrowDown, CheckCircle2, MessageCircle } from "lucide-react";
 import { ImageSlider } from "@/components/image-slider";
 import { AssessmentCallout, ConsultationSection, DestinationsSection, EventsSection, FinderSection, JourneySection, ParentSection, ResourcesSection, ScholarshipSection, ServicesSection, StoriesSection, TrustRail, UniversitySection, VisaSection, WhySection } from "@/components/home-sections";
@@ -5,6 +7,8 @@ import { ButtonLink } from "@/components/ui";
 import { getArticles, getDestinations, getEvents, getScholarshipCategories, getServices, getSiteSettings, getSliderInterval, getSlides, getStories, getUniversities, lines } from "@/lib/cms";
 
 const HOME = "Homepage";
+
+export const metadata: Metadata = { alternates: languageAlternates("") };
 
 export default async function HomePage() {
   const [s, services, destinations, finderDestinations, universities, categories, articles, events, stories, heroSlides, interval] = await Promise.all([

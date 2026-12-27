@@ -1,12 +1,14 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useMemo, useState, useSyncExternalStore } from "react";
 import { ArrowUpRight, ChevronDown, GraduationCap, MapPin, Search } from "lucide-react";
 import type { University } from "@/lib/content";
 import { ButtonLink, Disclaimer } from "./ui";
 
-export function UniversityExplorer({ universities, compact = false, hideCountry = false }: { universities: University[]; compact?: boolean; hideCountry?: boolean }) {
-  const [query, setQuery] = useState("");
+export function UniversityExplorer({ universities, compact = false, hideCountry = false, total }: { universities: University[]; compact?: boolean; hideCountry?: boolean; total?: number }) {
+  const [typed, setQuery] = useState<string | null>(null);
+  const fromUrl = useSyncExternalStore(() => () => {}, () => (compact ? "" : new URLSearchParams(window.location.search).get("q") || ""), () => "");
+  const query = typed ?? fromUrl;
   const [country, setCountry] = useState("");
   const [level, setLevel] = useState("");
   const [field, setField] = useState("");
@@ -24,13 +26,15 @@ export function UniversityExplorer({ universities, compact = false, hideCountry 
   const visible = compact ? filtered.slice(0, 3) : filtered;
   return (
     <div className="university-explorer">
-      <div className={`university-filters ${hideCountry ? "no-country" : ""}`}>
+      {compact ? (
+        <form className="university-search" action="/universities"><input name="q" placeholder="Search university, city or subject" aria-label="Search university" /><button className="button button-primary">Search</button></form>
+      ) : <div className={`university-filters ${hideCountry ? "no-country" : ""}`}>
         <label className="search-field"><Search size={17} /><input value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Search university, city or subject" aria-label="Search university" /></label>
         {!hideCountry && <label><span className="sr-only">Country</span><select value={country} onChange={(e) => setCountry(e.target.value)}><option value="">All countries</option>{countries.map((value) => <option key={value}>{value}</option>)}</select></label>}
         <label><span className="sr-only">Degree level</span><select value={level} onChange={(e) => setLevel(e.target.value)}><option value="">All levels</option>{levels.map((value) => <option key={value}>{value}</option>)}</select></label>
         <label><span className="sr-only">Subject</span><select value={field} onChange={(e) => setField(e.target.value)}><option value="">All subjects</option>{fields.map((value) => <option key={value}>{value}</option>)}</select></label>
-      </div>
-      <p className="result-count">Showing {visible.length} of {universities.length} {universities.length === 1 ? "university" : "universities"}</p>
+      </div>}
+      <p className="result-count">Showing {visible.length} of {total ?? universities.length} {(total ?? universities.length) === 1 ? "university" : "universities"}</p>
       <div className="university-list">
         {visible.map((university) => {
           const isOpen = open === university.name;
