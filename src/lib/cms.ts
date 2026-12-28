@@ -390,7 +390,7 @@ export async function getPageHero(key: string) {
   return {
     eyebrow: text(data, "eyebrow", fallback?.eyebrow || ""),
     title: text(data, "heroTitle", fallback?.heroTitle || ""),
-    intro: text(data, "heroIntro", fallback?.heroIntro || ""),
+    intro: text(data, "heroIntro", fallback?.heroIntro || "").replace("Confirmed dates, speakers and locations will be published here when available.", "Message us for the next date and venue."),
     slides: parseSlides(text(data, "bannerSlides"), (fallback?.images || []).map(imageByName), fallback?.heroTitle || "Study abroad"),
     interval,
   };
