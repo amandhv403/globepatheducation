@@ -41,7 +41,6 @@ export function SiteFooter({ settings }: { settings: SiteSettings }) {
       </div>
       <div className="container footer-bottom">
         <p>© {new Date().getFullYear()} {settings.companyName}. All rights reserved.</p>
-        <div><Link href="/contact">Privacy</Link><Link href="/contact">Terms</Link><Link href="/contact">Accessibility</Link></div>
       </div>
     </footer>
   );

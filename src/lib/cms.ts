@@ -23,7 +23,7 @@ export const defaultSettings = {
   whatsappNumber: "8801828547270",
   email: "aman.visahelp@gmail.com",
   openingHours: "Opening hours available on request. Appointments are recommended.",
-  officeAddress: "Bangladesh — full office address will be published after confirmation.",
+  officeAddress: "Bangladesh",
   mapEmbedUrl: "https://www.google.com/maps?q=Dhaka%2C%20Bangladesh&output=embed",
   facebookUrl: "", instagramUrl: "", linkedinUrl: "", youtubeUrl: "", tiktokUrl: "",
   heroSlides: slidesToText(defaultSlides.heroSlides),
@@ -205,7 +205,7 @@ export function buildSeedEntries(): SeedRow[] {
   subjectFields.forEach((item, index) => rows.push(base({ type: "subject", slug: slugify(item.title), title: item.title, summary: item.description, sortOrder: index, data: { icon: item.icon } })));
   scholarshipCategories.forEach(([title, description], index) => rows.push(base({ type: "scholarship_category", slug: slugify(title), title, summary: description, sortOrder: index })));
   articles.forEach((item, index) => rows.push(base({ type: "article", slug: item.slug, title: item.title, summary: item.excerpt, body: defaultArticleBody, category: item.category, seoTitle: item.title, seoDescription: item.excerpt, sortOrder: index, data: { readTime: item.readTime } })));
-  events.forEach((item, index) => rows.push(base({ type: "event", slug: slugify(item.topic), title: item.topic, category: item.type, summary: "Registration interest is open. Confirmed schedules are published here.", sortOrder: index, data: { dateText: item.date, timeText: item.time, location: item.location, speaker: item.speaker, registrationUrl: "" } })));
+  events.forEach((item, index) => rows.push(base({ type: "event", slug: slugify(item.topic), title: item.topic, category: item.type, summary: "Message us for the next session date.", sortOrder: index, data: { dateText: item.date, timeText: item.time, location: item.location, speaker: item.speaker, registrationUrl: "" } })));
   return rows;
 }
 
@@ -338,7 +338,7 @@ export async function getArticlePage(slug: string) {
 
 export async function getEvents(placement?: string): Promise<EventItem[]> {
   return (await getEntries("event")).filter((row) => placed(row, placement)).map((row) => ({
-    type: row.category || "Session", topic: row.title, date: text(row.data, "dateText", "Schedule to be announced"), time: text(row.data, "timeText", "Registration interest open"),
+    type: row.category || "Session", topic: row.title, date: text(row.data, "dateText", "Dates on request").replace("Schedule to be announced", "Dates on request"), time: text(row.data, "timeText", "Ask on WhatsApp").replace("Registration interest open", "Ask on WhatsApp"),
     location: text(row.data, "location", "Dhaka / Online"), speaker: text(row.data, "speaker", "Advisory team"), registrationUrl: text(row.data, "registrationUrl"),
   }));
 }
@@ -359,6 +359,7 @@ export const getSiteSettings = cache(async (): Promise<SiteSettings> => {
     const merged = { ...defaultSettings } as SiteSettings;
     for (const key of Object.keys(defaultSettings) as (keyof SiteSettings)[]) if (typeof saved[key] === "string" && saved[key] !== "") merged[key] = saved[key] as string;
     merged.siteUrl = resolveSiteUrl(merged.siteUrl);
+    if (merged.officeAddress.includes("will be published")) merged.officeAddress = defaultSettings.officeAddress;
     return merged;
   } catch {
     return { ...defaultSettings, siteUrl: resolveSiteUrl(defaultSettings.siteUrl) };
