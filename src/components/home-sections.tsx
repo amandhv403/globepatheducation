@@ -7,7 +7,7 @@ import { ConsultationForm } from "./consultation-form";
 import { DestinationFinder } from "./destination-finder";
 import { ImageSlider } from "./image-slider";
 import { UniversityExplorer } from "./university-explorer";
-import { ButtonLink, Disclaimer, EmptyStoryCard, SectionHeading } from "./ui";
+import { ButtonLink, Disclaimer, SectionHeading } from "./ui";
 
 const cycle = <T,>(items: readonly T[], index: number) => items[index % items.length];
 
@@ -78,7 +78,7 @@ export async function StoriesSection({ stories }: { stories: StoryItem[] }) {
     {story.photo ? <img className="story-photo" src={story.photo} alt={story.name} loading="lazy" /> : <div className="story-avatar" aria-hidden="true">{story.name.slice(0, 1)}</div>}
     <p className="story-label">{[story.country, story.intake].filter(Boolean).join(" · ")}</p><h3>{story.name}</h3><p>{story.summary}</p>
     <dl className="story-meta">{story.previousEducation && <div><dt>Previously</dt><dd>{story.previousEducation}</dd></div>}{story.university && <div><dt>University</dt><dd>{story.university}</dd></div>}{story.program && <div><dt>Program</dt><dd>{story.program}</dd></div>}</dl>
-  </article>) : <><EmptyStoryCard /><EmptyStoryCard /><EmptyStoryCard /></>}</div></div></section>;
+  </article>) : <ButtonLink href="/contact" variant="text" arrow>Talk to an advisor</ButtonLink>}</div></div></section>;
 }
 
 export async function ResourcesSection({ articles, all = false }: { articles: ArticleItem[]; all?: boolean }) {

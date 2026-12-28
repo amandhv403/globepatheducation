@@ -744,9 +744,9 @@ export const articles = [
 ];
 
 export const events = [
-  { type: "Country Seminar", topic: "Choosing a Destination by Profile, Not Popularity", date: "Schedule to be announced", time: "Registration interest open", location: "Dhaka / Online", speaker: "Globepath advisory team" },
-  { type: "Parent Session", topic: "Tuition, Living Costs & Financial Planning", date: "Schedule to be announced", time: "Registration interest open", location: "Online", speaker: "Education advisor" },
-  { type: "Application Workshop", topic: "Building a Clear University Application File", date: "Schedule to be announced", time: "Registration interest open", location: "Dhaka", speaker: "Admissions guidance team" },
+  { type: "Country Seminar", topic: "Choosing a Destination by Profile, Not Popularity", date: "Dates on request", time: "Ask on WhatsApp", location: "Dhaka / Online", speaker: "Globepath advisory team" },
+  { type: "Parent Session", topic: "Tuition, Living Costs & Financial Planning", date: "Dates on request", time: "Ask on WhatsApp", location: "Online", speaker: "Education advisor" },
+  { type: "Application Workshop", topic: "Building a Clear University Application File", date: "Dates on request", time: "Ask on WhatsApp", location: "Dhaka", speaker: "Admissions guidance team" },
 ];
 
 export const journey = [

@@ -84,7 +84,7 @@ export const pageDefaults: Record<string, PageDefault> = {
     "name": "Events",
     "eyebrow": "Seminars & workshops",
     "heroTitle": "Upcoming student events.",
-    "heroIntro": "Join practical sessions for students and parents. Confirmed dates, speakers and locations will be published here when available.",
+    "heroIntro": "Join practical sessions for students and parents. Message us for the next date and venue.",
     "seoTitle": "Student Events & Seminars",
     "seoDescription": "Register interest in study abroad country seminars, scholarship sessions, application workshops and parent information sessions.",
     "images": [
